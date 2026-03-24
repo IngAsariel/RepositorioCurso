@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.mx.Deportes.Basquetball&apos; to &apos;Americano&apos;&#x0D;&#x0A;- Original project: &apos;Practica6&apos;&#x0D;&#x0A;- Original element: &apos;com.mx.Deportes.Basquetball&apos;&#x0D;&#x0A;- Renamed element: &apos;com.mx.Deportes.Americano&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;Basquetball&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;com.mx.Deportes{Basquetball.java[Basquetball" matchStrategy="1" name="Americano" qualified="false" references="true" similarDeclarations="false" stamp="1772122050993" textual="false" version="1.0"/>
+</session>

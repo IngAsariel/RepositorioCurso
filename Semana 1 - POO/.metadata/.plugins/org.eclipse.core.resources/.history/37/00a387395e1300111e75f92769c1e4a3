@@ -1,0 +1,70 @@
+package com.mx.Personas;
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Pedir datos por teclado
+        System.out.print("Introduce el nombre: ");
+        String nombre = sc.nextLine();
+
+        System.out.print("Introduce la edad: ");
+        int edad = sc.nextInt();
+
+        System.out.print("Introduce el sexo (H/M): ");
+        char sexo = sc.next().charAt(0);
+
+        System.out.print("Introduce el peso (kg): ");
+        double peso = sc.nextDouble();
+
+        System.out.print("Introduce la altura (m): ");
+        double altura = sc.nextDouble();
+
+        // Instanciar Objetos
+        Persona persona1 = new Persona(nombre, edad, sexo, peso, altura);
+        Persona persona2 = new Persona(nombre, edad, sexo);
+        Persona persona3 = new Persona();
+        persona3.setNombre("Adriel");
+        persona3.setEdad(28);
+        persona3.setSexo('H');
+        persona3.setPeso(100);
+        persona3.setAltura(1.94);
+
+        // Mostrar resultados
+        mostrarInfo(persona1);
+        mostrarInfo(persona2);
+        mostrarInfo(persona3);
+
+        sc.close();
+    }
+
+    private static void mostrarInfo(Persona persona) {
+        int imc = persona.calcularIMC();
+        switch (imc) {
+        case -1:
+            System.out.println("La: " + persona.getNombre() + " esta por debajo de su peso ideal");
+            break;
+        case 0:
+            System.out.println("La: " +persona.getNombre() + " esta en su peso ideal");
+            break;
+        case 1:
+            System.out.println("La: " +persona.getNombre() + " tiene sobrepeso");
+            break;
+        default:
+            System.out.println("Error al calcular IMC.");
+            break;
+        }
+
+        if (persona.esMayorDeEdad()) {
+            System.out.println(persona.getNombre() + " es mayor de edad.");
+        } else {
+            System.out.println(persona.getNombre() + " no es mayor de edad.");
+        }
+
+        System.out.println(persona);
+        System.out.println("-------------------------");
+    }
+}
+

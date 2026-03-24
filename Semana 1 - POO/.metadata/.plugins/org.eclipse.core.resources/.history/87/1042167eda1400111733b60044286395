@@ -1,0 +1,90 @@
+package com.mx.Entidades;
+
+import Metodos.Entregable;
+
+public class Videojuego implements Entregable{
+	String titulo;
+	int horasEstimadas = 10;
+	boolean entregado = false;
+	String genero;
+	String compañia;
+	Videojuego mayor = this;
+	
+	public Videojuego() {}
+	
+	public Videojuego(String titulo, int horasEstimadas) {
+		this.titulo = titulo;
+		this.horasEstimadas = horasEstimadas;
+	}
+	
+	public Videojuego(String titulo, int horasEstimadas, String genero, String compañia) {
+		this.titulo = titulo;
+		this.horasEstimadas = horasEstimadas;
+		this.genero = genero;
+		this.compañia = compañia;
+		}
+	
+
+	public String getTitulo() {
+		return titulo;
+	}
+
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
+
+	public int getHorasEstimadas() {
+		return horasEstimadas;
+	}
+
+	public void setHorasEstimadas(int horasEstimadas) {
+		this.horasEstimadas = horasEstimadas;
+	}
+
+	public String getGenero() {
+		return genero;
+	}
+
+	public void setGenero(String genero) {
+		this.genero = genero;
+	}
+
+	public String getCompañia() {
+		return compañia;
+	}
+
+	public void setCompañia(String compañia) {
+		this.compañia = compañia;
+	}
+
+	@Override
+	public void entregar() {
+		this.entregado = true;
+	}
+
+	@Override
+	public void devolver() {
+		this.entregado = false;
+	}
+
+	@Override
+	public boolean isEntregado() {
+
+		return entregado;
+	}
+
+	@Override
+	public void compareTo(Object a) {
+		Videojuego[]listaVideojuegos = (Videojuego[])a;
+		for(int j=0; j < listaVideojuegos.length; j++) {
+			if(listaVideojuegos[j].getHorasEstimadas() > mayor.getHorasEstimadas()) {
+				mayor = listaVideojuegos[j];
+			}
+		}
+		System.out.println(mayor);
+		
+	}
+	
+	
+}
+

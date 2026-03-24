@@ -1,0 +1,12 @@
+package com.mx.Vehiculos;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//Instancia de auto
+		Auto auto = new Auto("Ford", "Mustang Gt", 2010, 200.00, "Gasolina");
+
+	}
+
+}

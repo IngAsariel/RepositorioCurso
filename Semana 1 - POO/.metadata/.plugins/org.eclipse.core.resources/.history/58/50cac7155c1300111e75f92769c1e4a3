@@ -1,0 +1,93 @@
+package com.mx.Personas;
+
+public class Persona {
+    // Declaracion de Constantes
+    private static final char sexHombre = 'H';
+    private static final char sexMujer = 'M';
+    private static final int infPeso = -1;
+    private static final int pIdeal = 0;
+    private static final int sobrepeso = 1;
+
+    // Declaracion de Atributos privados
+    private String nombre;
+    private int edad;
+    private String dni;
+    private char sexo;
+    private double peso;
+    private double altura;
+
+    // Declaracion de Constructores
+    public Persona() {
+        this.nombre = "";
+        this.edad = 0;
+        this.sexo = sexHombre;
+        this.peso = 0;
+        this.altura = 0;
+        this.dni = generaDNI();
+    }
+
+    public Persona(String nombre, int edad, char sexo) {
+        this.nombre = nombre;
+        this.edad = edad;
+        comprobarSexo(sexo);
+        this.peso = 0;
+        this.altura = 0;
+        this.dni = generaDNI();
+    }
+
+    public Persona(String nombre, int edad, char sexo, double peso, double altura) {
+        this.nombre = nombre;
+        this.edad = edad;
+        comprobarSexo(sexo);
+        this.peso = peso;
+        this.altura = altura;
+        this.dni = generaDNI();
+    }
+
+    // Declaracion de Métodos Personalizados
+    public int calcularIMC() {
+        if (altura <= 0) return pIdeal; // Evitar división por cero
+        double imc = peso / (altura * altura);
+        if (imc < 20) return infPeso;
+        else if (imc <= 25) return pIdeal;
+        else return sobrepeso;
+    }
+
+    public boolean esMayorDeEdad() {
+        return edad >= 18;
+    }
+
+    private void comprobarSexo(char sexo) {
+        if (sexo == sexHombre || sexo == sexMujer) {
+            this.sexo = sexo;
+        } else {
+            this.sexo = sexHombre;
+        }
+    }
+
+    private String generaDNI() {
+        int numero = (int) (Math.random() * 100000000);
+        char letra = calcularLetraDNI(numero);
+        return String.valueOf(numero) + letra;
+    }
+
+    private char calcularLetraDNI(int numero) {
+        String letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+        return letras.charAt(numero % 23);
+    }
+
+    //Declaracion de toString
+    @Override
+	public String toString() {
+		return "Persona [nombre=" + nombre + ", edad=" + edad + ", dni=" + dni + ", sexo=" + sexo + ", peso=" + peso
+				+ ", altura=" + altura + "]\n";
+	}
+    
+
+    // Métodos set
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setEdad(int edad) { this.edad = edad; }
+    public void setSexo(char sexo) { comprobarSexo(sexo); }
+    public void setPeso(double peso) { this.peso = peso; }
+    public void setAltura(double altura) { this.altura = altura; }
+}

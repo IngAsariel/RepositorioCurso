@@ -1,0 +1,5 @@
+package com.mx.Vehiculos;
+
+public abstract class Vehiculo {
+
+}

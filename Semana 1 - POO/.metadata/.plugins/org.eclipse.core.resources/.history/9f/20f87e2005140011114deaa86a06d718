@@ -1,0 +1,20 @@
+package Principal;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import Entidad.Alumno;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//Declarar Lista
+		List<Alumno> lista = new ArrayList<Alumno>();
+		
+		//Agregar alumnos a la lista;
+		lista.add(new Alumno(12345, "Asariel", "Estrada", "Lopez", 25, "Ing.Mecatronica", "UTEC"));
+
+	}
+
+}

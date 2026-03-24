@@ -1,0 +1,35 @@
+package Principal;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import Entidad.Alumno;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//Declarar Lista
+		List<Alumno> lista = new ArrayList<Alumno>();
+		
+		//Agregar alumnos a la lista;
+		lista.add(new Alumno(123456, "Asariel", "Estrada", "Lopez", 25, "Ing.Mecatronica", "UTEC"));
+		lista.add(new Alumno(298765, "Carlos", "Hernandez", "Torres", 20, "Lic. Derecho", "IPN"));
+		lista.add(new Alumno(334455, "Sofia", "Martinez", "Vazquez", 23, "Arquitectura", "Tec de Monterrey"));
+		lista.add(new Alumno(556677, "Luis", "Garcia", "Perez", 19, "Lic. Psicologia", "UANL"));
+		lista.add(new Alumno(778899, "Elena", "Rodriguez", "Soto", 21, "Lic. Administración", "IBERO"));
+		lista.add(new Alumno(112233, "Jorge", "Ruiz", "Castillo", 24, "Ing. Industrial", "BUAP"));
+		lista.add(new Alumno(998877, "Daniela", "Morales", "Flores", 20, "Lic. Nutricion", "UDLAP"));
+		
+		/* Sintaxis de una expresion Lambda(funciones de flecha)
+		 * (arg1) -> {cuerpo}
+		 * (tipo1, tipo2, arg1) -> {cuerpo}
+		 */
+		
+		//Imprimir los nombres de los alumnos
+		lista.forEach(
+				(alu) -> {System.out.println("Nombre del alumno " + alu.getNombre() + " " + alu.getaPaterno());}
+				);
+	}
+
+}
